@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avto Ijara - Administrator</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand">AvtoIjara<span>Administrator</span></div>
+  <nav>
+    <a href="#statistika">Statistika</a>
+    <a href="#mashinalar">Mashinalar</a>
+    <a href="#foydalanuvchilar">Foydalanuvchilar</a>
+    <a href="#hisobotlar">Hisobotlar</a>
+    <div class="role-switch">
+      <span>Panellar</span>
+      <a href="user.html">Foydalanuvchi paneli</a>
+      <a href="manager.html">Menejer paneli</a>
+      <a href="admin.html" aria-current="page">Administrator paneli</a>
+    </div>
+    <button type="button" class="logout" id="logoutBtn">Chiqish</button>
+  </nav>
+</aside>
+
+<main>
+  <section id="statistika">
+    <h1>Umumiy ko'rsatkichlar</h1>
+    <div class="stats">
+      <div class="stat big"><span>Oylik tushum</span><b>48 600 000</b><small>so'm</small></div>
+      <div class="stat"><span>Mashinalar</span><b id="carCount">24</b></div>
+      <div class="stat"><span>Faol ijaralar</span><b>11</b></div>
+      <div class="stat"><span>Foydalanuvchilar</span><b>312</b></div>
+    </div>
+  </section>
+
+  <section id="mashinalar">
+    <h2>Mashinalarni boshqarish</h2>
+    <table>
+      <thead><tr><th>Mashina</th><th>Yil</th><th>Yoqilg'i</th><th>Narx / kun</th><th>Holat</th><th>Amal</th></tr></thead>
+      <tbody id="carTableBody">
+        <tr><td>Chevrolet Gentra</td><td>2023</td><td>Gaz</td><td>280 000</td><td><span class="tag free">Bo'sh</span></td><td class="acts"><button>Tahrirlash</button><button class="del">O'chirish</button></td></tr>
+        <tr><td>Kia K5</td><td>2022</td><td>Benzin</td><td>550 000</td><td><span class="tag busy">Ijarada</span></td><td class="acts"><button>Tahrirlash</button><button class="del">O'chirish</button></td></tr>
+        <tr><td>BYD Chazor</td><td>2024</td><td>Elektr</td><td>650 000</td><td><span class="tag fix">Ta'mirda</span></td><td class="acts"><button>Tahrirlash</button><button class="del">O'chirish</button></td></tr>
+      </tbody>
+    </table>
+    <form class="grid box" id="addCarForm">
+      <h3>Yangi mashina qo'shish</h3>
+      <label>Marka va model <input id="carName" type="text" required placeholder="Hyundai Elantra"></label>
+      <label>Yil <input id="carYear" type="number" required placeholder="2022"></label>
+      <label>Yoqilg'i turi
+        <select id="carFuel"><option>Benzin</option><option>Gaz</option><option>Elektr</option></select>
+      </label>
+      <label>Narx (kuniga) <input id="carPrice" type="number" required placeholder="400000"></label>
+      <button type="submit">Mashinani qo'shish</button>
+      <p class="car-msg" id="carMsg"></p>
+    </form>
+  </section>
+
+  <section id="foydalanuvchilar">
+    <h2>Foydalanuvchilarni boshqarish</h2>
+    <table>
+      <thead><tr><th>Ism</th><th>Telefon</th><th>Rol</th><th>Amal</th></tr></thead>
+      <tbody>
+        <tr><td>A. Karimov</td><td>+998 90 111 22 33</td>
+          <td><select><option>Foydalanuvchi</option><option>Menejer</option><option>Admin</option></select></td>
+          <td class="acts"><button>Saqlash</button><button class="del">Bloklash</button></td></tr>
+        <tr><td>D. Yusupova</td><td>+998 91 444 55 66</td>
+          <td><select><option>Menejer</option><option>Foydalanuvchi</option><option>Admin</option></select></td>
+          <td class="acts"><button>Saqlash</button><button class="del">Bloklash</button></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="hisobotlar">
+    <h2>Hisobotlar</h2>
+    <div class="box">
+      <p class="cap">Oylar bo'yicha tushum (mln so'm)</p>
+      <div class="bars">
+        <div style="--h:55%"><i>26</i><span>Iyul</span></div>
+        <div style="--h:68%"><i>33</i><span>Avg</span></div>
+        <div style="--h:80%"><i>39</i><span>Sen</span></div>
+        <div style="--h:92%"><i>45</i><span>Okt</span></div>
+        <div style="--h:100%"><i>48,6</i><span>Noy</span></div>
+      </div>
+      <div class="exports"><button>Oylik hisobotni yuklab olish</button><button>Jarimalar hisobotini yuklab olish</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="auth-overlay" id="authOverlay">
+  <form class="auth-card" id="authForm">
+    <h2>Administrator paneliga kirish</h2>
+    <p>Mashinalar va foydalanuvchilarni boshqarish uchun login va parol kiriting.</p>
+    <label>Login <input id="authLogin" type="text" required placeholder="admin"></label>
+    <label>Parol <input id="authPass" type="password" required placeholder="••••"></label>
+    <p class="auth-error" id="authError"></p>
+    <button type="submit">Kirish</button>
+    <p class="auth-hint">Demo kirish: <b>admin</b> / <b>1234</b></p>
+    <a class="auth-back" href="user.html">Foydalanuvchi paneliga qaytish</a>
+  </form>
+</div>
+
+<script>
+(function () {
+  const key = 'avtoAdmin';
+  const overlay = document.getElementById('authOverlay');
+  const error = document.getElementById('authError');
+  if (sessionStorage.getItem(key) === '1') overlay.hidden = true;
+  document.getElementById('authForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const login = document.getElementById('authLogin').value.trim();
+    const pass = document.getElementById('authPass').value;
+    if (login === 'admin' && pass === '1234') {
+      sessionStorage.setItem(key, '1');
+      overlay.hidden = true;
+    } else {
+      error.textContent = 'Login yoki parol noto‘g‘ri.';
+    }
+  });
+  document.getElementById('logoutBtn').addEventListener('click', function () {
+    sessionStorage.removeItem(key);
+    overlay.hidden = false;
+  });
+})();
+
+(function () {
+  const form = document.getElementById('addCarForm');
+  const tbody = document.getElementById('carTableBody');
+  const msg = document.getElementById('carMsg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('carName').value.trim();
+    const year = document.getElementById('carYear').value.trim();
+    const fuel = document.getElementById('carFuel').value;
+    const price = document.getElementById('carPrice').value.trim();
+    const tr = document.createElement('tr');
+    [name, year, fuel, price].forEach(function (value) {
+      const td = document.createElement('td');
+      td.textContent = value;
+      tr.appendChild(td);
+    });
+    const status = document.createElement('td');
+    status.innerHTML = '<span class="tag free">Bo\'sh</span>';
+    tr.appendChild(status);
+    const acts = document.createElement('td');
+    acts.className = 'acts';
+    ['Tahrirlash', 'O\'chirish'].forEach(function (label, i) {
+      const btn = document.createElement('button');
+      btn.textContent = label;
+      if (i === 1) btn.className = 'del';
+      acts.appendChild(btn);
+    });
+    tr.appendChild(acts);
+    tbody.appendChild(tr);
+    document.getElementById('carCount').textContent = tbody.rows.length;
+    msg.textContent = 'Mashina qo\'shildi.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
