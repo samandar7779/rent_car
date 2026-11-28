@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avto Ijara - Foydalanuvchi</title>
+<link rel="stylesheet" href="user.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="user.html">AvtoIjara</a>
+  <nav>
+    <a href="#katalog">Katalog</a>
+    <a href="#bron">Bron qilish</a>
+    <a href="#buyurtmalar">Buyurtmalarim</a>
+    <a href="#profil">Profil</a>
+    <span class="role-switch">
+      <span>Panellar:</span>
+      <a href="user.html" aria-current="page">Foydalanuvchi</a>
+      <a href="manager.html">Menejer</a>
+      <a href="admin.html">Admin</a>
+    </span>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Kerakli mashinani tanlang, kunlik ijaraga oling</h1>
+  <form class="filter">
+    <label>Marka
+      <select><option>Barchasi</option><option>Chevrolet</option><option>Kia</option><option>Hyundai</option></select>
+    </label>
+    <label>Narx (kuniga)
+      <select><option>Barchasi</option><option>300 000 gacha</option><option>300 000 - 600 000</option><option>600 000 dan yuqori</option></select>
+    </label>
+    <label>Yil
+      <input type="number" placeholder="2022" min="2000" max="2026">
+    </label>
+    <label>Yoqilg'i turi
+      <select><option>Barchasi</option><option>Benzin</option><option>Gaz</option><option>Elektr</option></select>
+    </label>
+    <button type="submit">Qidirish</button>
+  </form>
+</section>
+
+<main>
+  <section id="katalog">
+    <h2>Mashinalar katalogi</h2>
+    <div class="cars">
+      <article class="car">
+        <div class="photo c1">Chevrolet Gentra</div>
+        <p class="meta">2023 · Gaz · Avtomat</p>
+        <p class="price">280 000 so'm / kun</p>
+        <a class="btn" href="#bron">Bron qilish</a>
+      </article>
+      <article class="car">
+        <div class="photo c2">Kia K5</div>
+        <p class="meta">2022 · Benzin · Avtomat</p>
+        <p class="price">550 000 so'm / kun</p>
+        <a class="btn" href="#bron">Bron qilish</a>
+      </article>
+      <article class="car">
+        <div class="photo c3">Hyundai Elantra</div>
+        <p class="meta">2021 · Benzin · Mexanika</p>
+        <p class="price">400 000 so'm / kun</p>
+        <a class="btn" href="#bron">Bron qilish</a>
+      </article>
+      <article class="car">
+        <div class="photo c4">BYD Chazor</div>
+        <p class="meta">2024 · Elektr · Avtomat</p>
+        <p class="price">650 000 so'm / kun</p>
+        <a class="btn" href="#bron">Bron qilish</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="bron" class="panel">
+    <h2>Bron qilish</h2>
+    <form class="grid">
+      <label>Mashina
+        <select><option>Chevrolet Gentra</option><option>Kia K5</option><option>Hyundai Elantra</option><option>BYD Chazor</option></select>
+      </label>
+      <label>Olish sanasi <input type="date"></label>
+      <label>Qaytarish sanasi <input type="date"></label>
+      <label>To'lov usuli
+        <select><option>Click</option><option>Payme</option><option>Naqd</option></select>
+      </label>
+      <button type="submit">Bronni tasdiqlash</button>
+    </form>
+    <p class="note">Depozit mashina qaytarilganda, shikast bo'lmasa, to'liq qaytariladi.</p>
+  </section>
+
+  <section id="buyurtmalar" class="panel">
+    <h2>Buyurtmalarim</h2>
+    <table>
+      <thead><tr><th>Mashina</th><th>Muddat</th><th>Summa</th><th>Holat</th></tr></thead>
+      <tbody>
+        <tr><td>Kia K5</td><td>12.11 - 15.11</td><td>1 650 000</td><td><span class="chip wait">Kutilmoqda</span></td></tr>
+        <tr><td>Chevrolet Gentra</td><td>01.11 - 03.11</td><td>560 000</td><td><span class="chip ok">Yakunlangan</span></td></tr>
+        <tr><td>Hyundai Elantra</td><td>20.10 - 21.10</td><td>400 000</td><td><span class="chip no">Bekor qilingan</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="profil" class="panel">
+    <h2>Profil</h2>
+    <form class="grid">
+      <label>Ism familiya <input type="text" placeholder="Ism Familiya"></label>
+      <label>Telefon <input type="tel" placeholder="+998 90 123 45 67"></label>
+      <label>Haydovchilik guvohnomasi <input type="text" placeholder="AB 1234567"></label>
+      <label>Parol <input type="password" placeholder="Yangi parol"></label>
+      <button type="submit">O'zgarishlarni saqlash</button>
+    </form>
+  </section>
+</main>
+<footer class="foot">AvtoIjara, foydalanuvchi paneli</footer>
+
+<div class="auth-overlay" id="registerOverlay">
+  <form class="auth-card" id="registerForm">
+    <h2>Ro'yxatdan o'tish</h2>
+    <p>AvtoIjara xizmatidan foydalanish uchun ma'lumotlaringizni kiriting.</p>
+    <label>Ism va familiya <input id="regName" type="text" required placeholder="Ism Familiya"></label>
+    <label>Telefon <input id="regPhone" type="tel" required placeholder="+998 90 123 45 67"></label>
+    <label>Login <input id="regLogin" type="text" required placeholder="login"></label>
+    <label>Parol <input id="regPass" type="password" required minlength="4" placeholder="kamida 4 belgi"></label>
+    <p class="auth-error" id="regError"></p>
+    <button type="submit">Ro'yxatdan o'tish</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  const key = 'avtoUser';
+  const overlay = document.getElementById('registerOverlay');
+  if (sessionStorage.getItem(key) === '1') overlay.hidden = true;
+  document.getElementById('registerForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const pass = document.getElementById('regPass').value;
+    if (pass.length < 4) {
+      document.getElementById('regError').textContent = 'Parol kamida 4 belgidan iborat bo‘lishi kerak.';
+      return;
+    }
+    sessionStorage.setItem(key, '1');
+    overlay.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>
