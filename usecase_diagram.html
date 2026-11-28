@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avtomobil ijarasi tizimi: use case diagrammasi</title>
+<style>
+  :root {
+    --page: #f5f5f3;
+    --card: #ffffff;
+    --text: #1f1f1e;
+    --muted: #6b6a65;
+    --line: #8a8982;
+    --boundary: #fbfbfa;
+    --boundary-stroke: #cfcdc4;
+    --uc-fill: #ffffff;
+    --uc-stroke: #b9b7ad;
+    --shared-fill: #eeedfe;
+    --shared-stroke: #534ab7;
+    --shared-text: #26215c;
+    --c-mijoz: #534ab7;
+    --c-mijoz-bg: #eeedfe;
+    --c-mijoz-text: #3c3489;
+    --c-menejer: #0f6e56;
+    --c-menejer-bg: #e1f5ee;
+    --c-menejer-text: #085041;
+    --c-admin: #854f0b;
+    --c-admin-bg: #faeeda;
+    --c-admin-text: #633806;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #181816;
+      --card: #201f1d;
+      --text: #ecebe6;
+      --muted: #a8a69c;
+      --line: #8f8d85;
+      --boundary: #252420;
+      --boundary-stroke: #4a4944;
+      --uc-fill: #2c2b28;
+      --uc-stroke: #5b5a54;
+      --shared-fill: #3c3489;
+      --shared-stroke: #afa9ec;
+      --shared-text: #eeedfe;
+      --c-mijoz: #afa9ec;
+      --c-mijoz-bg: #3c3489;
+      --c-mijoz-text: #eeedfe;
+      --c-menejer: #5dcaa5;
+      --c-menejer-bg: #085041;
+      --c-menejer-text: #e1f5ee;
+      --c-admin: #ef9f27;
+      --c-admin-bg: #633806;
+      --c-admin-text: #faeeda;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--page);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  .card {
+    max-width: 1040px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 28px 28px 24px;
+    border: 0.5px solid var(--boundary-stroke);
+  }
+  header h1 {
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0 0 4px;
+  }
+  header p {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .boundary { fill: var(--boundary); stroke: var(--boundary-stroke); stroke-width: 1; }
+  .sys-title { font-size: 15px; font-weight: 500; fill: var(--text); }
+  .uc { fill: var(--uc-fill); stroke: var(--uc-stroke); stroke-width: 1; }
+  .uc-shared { fill: var(--shared-fill); stroke: var(--shared-stroke); stroke-width: 1; }
+  .uc-text { font-size: 13px; fill: var(--text); text-anchor: middle; dominant-baseline: central; }
+  .uc-text-shared { font-size: 13px; font-weight: 500; fill: var(--shared-text); text-anchor: middle; dominant-baseline: central; }
+  .ln { stroke: var(--line); stroke-width: 1; fill: none; }
+  .inc { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+  .inc-label { font-size: 11px; fill: var(--muted); font-style: italic; }
+  .fig { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .fig-mijoz { stroke: var(--c-mijoz); }
+  .fig-menejer { stroke: var(--c-menejer); }
+  .fig-admin { stroke: var(--c-admin); }
+  .badge-text { font-size: 13px; font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+  .legend {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 0.5px solid var(--boundary-stroke);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px 24px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .legend-item { display: flex; gap: 10px; align-items: flex-start; }
+  .chip {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    margin-top: 3px;
+  }
+  .chip-mijoz { background: var(--c-mijoz-bg); border: 1px solid var(--c-mijoz); }
+  .chip-menejer { background: var(--c-menejer-bg); border: 1px solid var(--c-menejer); }
+  .chip-admin { background: var(--c-admin-bg); border: 1px solid var(--c-admin); }
+  .chip-shared { background: var(--shared-fill); border: 1px solid var(--shared-stroke); }
+  .chip-inc { background: transparent; border: 0; border-top: 1px dashed var(--muted); height: 0; margin-top: 10px; }
+  .legend strong { color: var(--text); font-weight: 500; }
+</style>
+</head>
+<body>
+<main class="card">
+  <header>
+    <h1>Avtomobil ijarasi tizimi</h1>
+    <p>Use case diagrammasi: aktyorlar va ularning tizim bilan bajaradigan amallari</p>
+  </header>
+
+  <svg viewBox="0 0 1000 830" role="img" aria-labelledby="diag-title diag-desc">
+    <title id="diag-title">Avtomobil ijarasi tizimi use case diagrammasi</title>
+    <desc id="diag-desc">Mijoz, Menejer va Administrator aktyorlari tizim amallari bilan bog'langan. Bron qilish amali bandlikni tekshirish va narxni hisoblash amallarini chaqiradi.</desc>
+
+    <defs>
+      <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- Tizim chegarasi -->
+    <rect class="boundary" x="236" y="40" width="504" height="740" rx="14"/>
+    <text class="sys-title" x="488" y="68" text-anchor="middle">Avtomobil ijarasi tizimi</text>
+
+    <!-- Umumiy amal -->
+    <ellipse class="uc-shared" cx="500" cy="118" rx="112" ry="26"/>
+    <text class="uc-text-shared" x="500" y="118">Tizimga kirish</text>
+
+    <!-- Mijoz amallari (chap ustun) -->
+    <ellipse class="uc" cx="380" cy="186" rx="106" ry="25"/>
+    <text class="uc-text" x="380" y="186">Ro'yxatdan o'tish</text>
+
+    <ellipse class="uc" cx="380" cy="244" rx="106" ry="25"/>
+    <text class="uc-text" x="380" y="244">Qidirish va filtrlash</text>
+
+    <ellipse class="uc" cx="380" cy="302" rx="106" ry="25"/>
+    <text class="uc-text" x="380" y="302">Mashina tafsiloti</text>
+
+    <ellipse class="uc" cx="380" cy="360" rx="106" ry="25"/>
+    <text class="uc-text" x="380" y="360">Bron qilish</text>
+
+    <ellipse class="uc" cx="380" cy="418" rx="106" ry="25"/>
+    <text class="uc-text" x="380" y="418">Bandlikni tekshirish</text>
+
+    <ellipse class="uc" cx="380" cy="476" rx="106" ry="25"/>
+    <text class="uc-text" x="380" y="476">Narxni hisoblash</text>
+
+    <ellipse class="uc" cx="380" cy="534" rx="106" ry="25"/>
+    <text class="uc-text" x="380" y="534">To'lov qilish</text>
+
+    <ellipse class="uc" cx="380" cy="592" rx="106" ry="25"/>
+    <text class="uc-text" x="380" y="592">Ijaralar tarixi</text>
+
+    <ellipse class="uc" cx="380" cy="650" rx="106" ry="25"/>
+    <text class="uc-text" x="380" y="650">Bronni bekor qilish</text>
+
+    <ellipse class="uc" cx="380" cy="708" rx="106" ry="25"/>
+    <text class="uc-text" x="380" y="708">Profilni tahrirlash</text>
+
+    <!-- Menejer va Administrator amallari (o'ng ustun) -->
+    <ellipse class="uc" cx="620" cy="186" rx="106" ry="25"/>
+    <text class="uc-text" x="620" y="186">Bronni tasdiqlash</text>
+
+    <ellipse class="uc" cx="620" cy="244" rx="106" ry="25"/>
+    <text class="uc-text" x="620" y="244">Mashinani topshirish</text>
+
+    <ellipse class="uc" cx="620" cy="302" rx="106" ry="25"/>
+    <text class="uc-text" x="620" y="302">Mashinani qabul qilish</text>
+
+    <ellipse class="uc" cx="620" cy="360" rx="106" ry="25"/>
+    <text class="uc-text" x="620" y="360">Jarimani qayd etish</text>
+
+    <ellipse class="uc" cx="620" cy="418" rx="106" ry="25"/>
+    <text class="uc-text" x="620" y="418">Mashinalarni boshqarish</text>
+
+    <ellipse class="uc" cx="620" cy="476" rx="106" ry="25"/>
+    <text class="uc-text" x="620" y="476">Foydalanuvchilar</text>
+
+    <ellipse class="uc" cx="620" cy="534" rx="106" ry="25"/>
+    <text class="uc-text" x="620" y="534">Statistika va hisobot</text>
+
+    <!-- Include bog'lanishlari: Bron qilish -> Bandlikni tekshirish, Narxni hisoblash -->
+    <path class="inc" d="M274 360 H256 V418 H274" marker-end="url(#arrowhead)"/>
+    <path class="inc" d="M256 418 V476 H274" marker-end="url(#arrowhead)"/>
+    <text class="inc-label" x="250" y="392" text-anchor="end">&lt;&lt;include&gt;&gt;</text>
+
+    <!-- Mijoz bog'lanishlari -->
+    <line class="ln" x1="132" y1="118" x2="394" y2="118"/>
+    <line class="ln" x1="132" y1="118" x2="274" y2="186"/>
+    <line class="ln" x1="132" y1="118" x2="274" y2="244"/>
+    <line class="ln" x1="132" y1="118" x2="274" y2="302"/>
+    <line class="ln" x1="132" y1="118" x2="274" y2="360"/>
+    <line class="ln" x1="132" y1="118" x2="274" y2="534"/>
+    <line class="ln" x1="132" y1="118" x2="274" y2="592"/>
+    <line class="ln" x1="132" y1="118" x2="274" y2="650"/>
+    <line class="ln" x1="132" y1="118" x2="274" y2="708"/>
+
+    <!-- Menejer bog'lanishlari -->
+    <line class="ln" x1="858" y1="118" x2="612" y2="118"/>
+    <line class="ln" x1="858" y1="118" x2="726" y2="186"/>
+    <line class="ln" x1="858" y1="118" x2="726" y2="244"/>
+    <line class="ln" x1="858" y1="118" x2="726" y2="302"/>
+    <line class="ln" x1="858" y1="118" x2="726" y2="360"/>
+
+    <!-- Administrator bog'lanishlari -->
+    <line class="ln" x1="858" y1="430" x2="726" y2="418"/>
+    <line class="ln" x1="858" y1="430" x2="726" y2="476"/>
+    <line class="ln" x1="858" y1="430" x2="726" y2="534"/>
+
+    <!-- Mijoz aktyori -->
+    <g transform="translate(96,118)">
+      <circle class="fig fig-mijoz" cx="0" cy="-30" r="11"/>
+      <path class="fig fig-mijoz" d="M0 -18 V12 M-16 -4 H16 M0 12 L-12 32 M0 12 L12 32"/>
+    </g>
+    <rect x="58" y="168" width="76" height="24" rx="12" fill="var(--c-mijoz-bg)" stroke="var(--c-mijoz)" stroke-width="1"/>
+    <text class="badge-text" x="96" y="180" style="fill: var(--c-mijoz-text)">Mijoz</text>
+
+    <!-- Menejer aktyori -->
+    <g transform="translate(872,118)">
+      <circle class="fig fig-menejer" cx="0" cy="-30" r="11"/>
+      <path class="fig fig-menejer" d="M0 -18 V12 M-16 -4 H16 M0 12 L-12 32 M0 12 L12 32"/>
+    </g>
+    <rect x="828" y="168" width="88" height="24" rx="12" fill="var(--c-menejer-bg)" stroke="var(--c-menejer)" stroke-width="1"/>
+    <text class="badge-text" x="872" y="180" style="fill: var(--c-menejer-text)">Menejer</text>
+
+    <!-- Administrator aktyori -->
+    <g transform="translate(872,430)">
+      <circle class="fig fig-admin" cx="0" cy="-30" r="11"/>
+      <path class="fig fig-admin" d="M0 -18 V12 M-16 -4 H16 M0 12 L-12 32 M0 12 L12 32"/>
+    </g>
+    <rect x="818" y="480" width="108" height="24" rx="12" fill="var(--c-admin-bg)" stroke="var(--c-admin)" stroke-width="1"/>
+    <text class="badge-text" x="872" y="492" style="fill: var(--c-admin-text)">Administrator</text>
+  </svg>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="chip chip-mijoz"></span>
+      <span><strong>Mijoz</strong>: ro'yxatdan o'tadi, mashina qidiradi, bron qiladi, to'lov qiladi, ijaralar tarixini ko'radi va bronni bekor qiladi.</span>
+    </div>
+    <div class="legend-item">
+      <span class="chip chip-menejer"></span>
+      <span><strong>Menejer</strong>: bronni tasdiqlaydi, mashinani topshiradi va qabul qiladi, jarimani qayd etadi.</span>
+    </div>
+    <div class="legend-item">
+      <span class="chip chip-admin"></span>
+      <span><strong>Administrator</strong>: mashinalar va foydalanuvchilarni boshqaradi, statistika va hisobotlarni ko'radi.</span>
+    </div>
+    <div class="legend-item">
+      <span class="chip chip-shared"></span>
+      <span><strong>Tizimga kirish</strong> umumiy amal: Mijoz va Menejer unga to'g'ridan-to'g'ri bog'langan. Administrator ham tizimga shu amal orqali kiradi.</span>
+    </div>
+    <div class="legend-item">
+      <span class="chip chip-inc"></span>
+      <span><strong>&lt;&lt;include&gt;&gt;</strong>: "Bron qilish" har doim "Bandlikni tekshirish" va "Narxni hisoblash" amallarini bajaradi.</span>
+    </div>
+  </div>
+</main>
+</body>
+</html>
